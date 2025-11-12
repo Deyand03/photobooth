@@ -1,15 +1,567 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapMoment - Jasa Photobooth Profesional</title>
+
+    <!-- Memuat Tailwind CSS dari CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Memuat Google Font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi kustom Tailwind untuk menggunakan font Inter -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- Style kustom untuk menyorot link navigasi yang aktif -->
+    <style>
+        /* Menambahkan style untuk link navigasi yang aktif */
+        .nav-link.active {
+            @apply text-indigo-600 font-bold;
+        }
+
+        /* Fallback untuk browser lama (walaupun kita pakai JS) */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
 </head>
-<body>
-    <div class="flex flex-col justify-center items-center h-screen text-3xl font-bold underline" data-animasi="fade-right" data-delay="300" data-durasi="200">
-        
-    </div>
+
+<body class="font-inter antialiased text-gray-800 bg-gray-50">
+
+    <!-- ===== HEADER / NAVBAR ===== -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#beranda" class="text-2xl font-bold text-indigo-600 nav-link">
+                        SnapMoment
+                    </a>
+                </div>
+
+                <!-- Navigasi Desktop -->
+                <div class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="#layanan"
+                        class="text-gray-600 hover:text-indigo-600 transition duration-300 nav-link">Layanan</a>
+                    <a href="#galeri"
+                        class="text-gray-600 hover:text-indigo-600 transition duration-300 nav-link">Galeri</a>
+                    <a href="#paket"
+                        class="text-gray-600 hover:text-indigo-600 transition duration-300 nav-link">Paket</a>
+                    <a href="#kontak"
+                        class="text-gray-600 hover:text-indigo-600 transition duration-300 nav-link">Kontak</a>
+                </div>
+
+                <!-- Tombol CTA Desktop -->
+                <div class="hidden md:block">
+                    <a href="#paket"
+                        class="bg-indigo-600 text-white px-5 py-2 rounded-full font-medium hover:bg-indigo-700 transition duration-300 shadow-lg hover:shadow-indigo-500/50">
+                        Pesan Sekarang
+                    </a>
+                </div>
+
+                <!-- Tombol Hamburger (Mobile) -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-toggle" class="text-gray-700 hover:text-indigo-600 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16m-7 6h7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Menu Mobile (Tersembunyi secara default) -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg absolute w-full z-40">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#layanan"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-indigo-600 hover:bg-gray-100 nav-link">Layanan</a>
+                <a href="#galeri"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-indigo-600 hover:bg-gray-100 nav-link">Galeri</a>
+                <a href="#paket"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-indigo-600 hover:bg-gray-100 nav-link">Paket</a>
+                <a href="#kontak"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-indigo-600 hover:bg-gray-100 nav-link">Kontak</a>
+                <a href="#paket"
+                    class="block w-full text-center bg-indigo-600 text-white px-5 py-3 rounded-md font-medium hover:bg-indigo-700 transition duration-300 mt-2">
+                    Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+
+        <!-- ===== Bagian Hero (#beranda) ===== -->
+        <section id="beranda" class="pt-20 pb-16 md:pt-32 md:pb-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <!-- Teks Hero -->
+                    <div class="text-center md:text-left">
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                            Abadikan Momen <span class="text-indigo-600">Spesialmu</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-gray-600 mb-8">
+                            Dengan layanan photobooth modern dan interaktif, kami hadir untuk membuat acaramu lebih seru
+                            dan tak terlupakan.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                            <a href="#paket"
+                                class="bg-indigo-600 text-white px-8 py-3 rounded-full font-semibold text-lg hover:bg-indigo-700 transition duration-300 shadow-lg hover:shadow-indigo-500/50">
+                                Lihat Paket Kami
+                            </a>
+                            <a href="#galeri"
+                                class="bg-gray-200 text-gray-800 px-8 py-3 rounded-full font-semibold text-lg hover:bg-gray-300 transition duration-300">
+                                Cek Galeri
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Gambar Hero -->
+                    <div class="mt-8 md:mt-0">
+                        <img src="https://placehold.co/600x500/E0E7FF/3730A3?text=Photobooth+Seru"
+                            alt="Contoh Photobooth Seru" class="rounded-2xl shadow-2xl w-full h-auto object-cover"
+                            onerror="this.src='https://placehold.co/600x500/E0E7FF/3730A3?text=Gagal+Memuat+Gambar'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Bagian Layanan (#layanan) ===== -->
+        <section id="layanan" class="py-16 md:py-24 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        Kenapa Memilih Kami?
+                    </h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Kami menyediakan lebih dari sekadar foto, kami menciptakan pengalaman.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card Layanan 1 -->
+                    <div
+                        class="bg-white p-8 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-xl">
+                        <div class="mb-4 text-indigo-600">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 7v10m16-10v10M5 8h14M5 12h14M5 16h14M3 6h18M3 18h18"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">Props Lucu & Unik</h3>
+                        <p class="text-gray-600">
+                            Koleksi props kami selalu update, dari kacamata unik, wig warna-warni, hingga plang
+                            kata-kata lucu.
+                        </p>
+                    </div>
+                    <!-- Card Layanan 2 -->
+                    <div
+                        class="bg-white p-8 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-xl">
+                        <div class="mb-4 text-indigo-600">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z">
+                                </path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">Kualitas Foto Terbaik</h3>
+                        <p class="text-gray-600">
+                            Menggunakan kamera DSLR profesional dan pencahayaan studio untuk hasil foto yang jernih dan
+                            tajam.
+                        </p>
+                    </div>
+                    <!-- Card Layanan 3 -->
+                    <div
+                        class="bg-white p-8 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-xl">
+                        <div class="mb-4 text-indigo-600">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">Cetak Instan Cepat</h3>
+                        <p class="text-gray-600">
+                            Foto langsung jadi dalam hitungan detik! Tamu bisa langsung membawa pulang kenang-kenangan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Bagian Galeri (#galeri) ===== -->
+        <section id="galeri" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        Galeri Momen Seru
+                    </h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Lihat keseruan yang telah kami ciptakan di berbagai acara.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="grid gap-4">
+                        <div>
+                            <img class="h-auto max-w-full rounded-lg shadow-md transition duration-300 hover:opacity-80"
+                                src="https://placehold.co/400x500/C7D2FE/4F46E5?text=Wedding+Fun"
+                                alt="Photobooth Wedding"
+                                onerror="this.src='https://placehold.co/400x500/C7D2FE/4F46E5?text=Error'">
+                        </div>
+                        <div>
+                            <img class="h-auto max-w-full rounded-lg shadow-md transition duration-300 hover:opacity-80"
+                                src="https://placehold.co/400x400/C7D2FE/4F46E5?text=Birthday+Party"
+                                alt="Photobooth Ulang Tahun"
+                                onerror="this.src='https://placehold.co/400x400/C7D2FE/4F46E5?text=Error'">
+                        </div>
+                    </div>
+                    <div class="grid gap-4">
+                        <div>
+                            <img class="h-auto max-w-full rounded-lg shadow-md transition duration-300 hover:opacity-80"
+                                src="https://placehold.co/400x400/C7D2FE/4F46E5?text=Corporate+Gala"
+                                alt="Photobooth Acara Kantor"
+                                onerror="this.src='https://placehold.co/400x400/C7D2FE/4F46E5?text=Error'">
+                        </div>
+                        <div>
+                            <img class="h-auto max-w-full rounded-lg shadow-md transition duration-300 hover:opacity-80"
+                                src="https://placehold.co/400x500/C7D2FE/4F46E5?text=Group+Photo" alt="Foto Grup Seru"
+                                onerror="this.src='https://placehold.co/400x500/C7D2FE/4F46E5?text=Error'">
+                        </div>
+                    </div>
+                    <div class="grid gap-4">
+                        <div>
+                            <img class="h-auto max-w-full rounded-lg shadow-md transition duration-300 hover:opacity-80"
+                                src="https://placehold.co/400x500/C7D2FE/4F46E5?text=Funny+Props" alt="Props Lucu"
+                                onerror="this.src='https://placehold.co/400x500/C7D2FE/4F46E5?text=Error'">
+                        </div>
+                        <div>
+                            <img class="h-auto max-w-full rounded-lg shadow-md transition duration-300 hover:opacity-80"
+                                src="https://placehold.co/400x400/C7D2FE/4F46E5?text=Graduation" alt="Photobooth Wisuda"
+                                onerror="this.src='https://placehold.co/400x400/C7D2FE/4F46E5?text=Error'">
+                        </div>
+                    </div>
+                    <div class="grid gap-4">
+                        <div>
+                            <img class="h-auto max-w-full rounded-lg shadow-md transition duration-300 hover:opacity-80"
+                                src="https://placehold.co/400x400/C7D2FE/4F46E5?text=Outdoor+Event"
+                                alt="Photobooth Outdoor"
+                                onerror="this.src='https://placehold.co/400x400/C7D2FE/4F46E5?text=Error'">
+                        </div>
+                        <div>
+                            <img class="h-auto max-w-full rounded-lg shadow-md transition duration-300 hover:opacity-80"
+                                src="https://placehold.co/400x500/C7D2FE/4F46E5?text=Sweet+Moment" alt="Momen Manis"
+                                onerror="this.src='https://placehold.co/400x500/C7D2FE/4F46E5?text=Error'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Bagian Paket (#paket) ===== -->
+        <section id="paket" class="py-16 md:py-24 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        Paket Sesuai Kebutuhanmu
+                    </h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Pilih paket yang paling cocok untuk memeriahkan acaramu.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Paket 1: Silver -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200 flex flex-col">
+                        <h3 class="text-2xl font-semibold text-center text-gray-500 mb-4">Paket SERU</h3>
+                        <div class="text-center mb-6">
+                            <span class="text-4xl font-bold text-gray-900">Rp 1.5Jt</span>
+                            <span class="text-gray-500">/2 Jam</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-gray-600 flex-grow">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                2 Jam Operasional
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                Cetak Foto Unlimited 4R
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                Desain Template Standar
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                Fun Props
+                            </li>
+                        </ul>
+                        <a href="#kontak"
+                            class="block w-full text-center bg-gray-200 text-gray-800 px-6 py-3 rounded-full font-semibold hover:bg-gray-300 transition duration-300">
+                            Pilih Paket
+                        </a>
+                    </div>
+
+                    <!-- Paket 2: Gold (Populer) -->
+                    <div
+                        class="bg-indigo-600 text-white p-8 rounded-xl shadow-2xl border-4 border-indigo-300 flex flex-col relative overflow-hidden">
+                        <span
+                            class="absolute top-0 right-0 bg-yellow-300 text-yellow-900 text-xs font-bold px-4 py-1 rounded-bl-lg">PALING
+                            LARIS</span>
+                        <h3 class="text-2xl font-semibold text-center mb-4">Paket HEBOH</h3>
+                        <div class="text-center mb-6">
+                            <span class="text-4xl font-bold">Rp 2.5Jt</span>
+                            <span class="opacity-80">/3 Jam</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 opacity-90 flex-grow">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-white mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                3 Jam Operasional
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-white mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                Cetak Foto Unlimited 4R
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-white mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                Desain Template Kustom
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-white mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                Fun Props Premium
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-white mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                Softcopy via Google Drive
+                            </li>
+                        </ul>
+                        <a href="#kontak"
+                            class="block w-full text-center bg-white text-indigo-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300">
+                            Pilih Paket
+                        </a>
+                    </div>
+
+                    <!-- Paket 3: Platinum -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200 flex flex-col">
+                        <h3 class="text-2xl font-semibold text-center text-gray-500 mb-4">Paket SULTAN</h3>
+                        <div class="text-center mb-6">
+                            <span class="text-4xl font-bold text-gray-900">Rp 4Jt</span>
+                            <span class="text-gray-500">/4 Jam</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-gray-600 flex-grow">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                4 Jam Operasional / Seharian
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                Cetak Foto Unlimited 4R
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                _ Desain Kustom + Backdrop Kustom
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                _ Semua Props + 2 Kru Profesional
+                            </li>
+                        </ul>
+                        <a href="#kontak"
+                            class="block w-full text-center bg-gray-200 text-gray-800 px-6 py-3 rounded-full font-semibold hover:bg-gray-300 transition duration-300">
+                            Pilih Paket
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Bagian Kontak (#kontak) ===== -->
+        <section id="kontak" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        Booking Acara Kamu!
+                    </h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Ada pertanyaan atau ingin langsung pesan? Hubungi kami melalui form di bawah ini.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Form Kontak -->
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-inner border border-gray-200">
+                        <form action="#" method="POST">
+                            <div class="space-y-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-gray-700">Nama
+                                        Lengkap</label>
+                                    <input type="text" name="name" id="name" required
+                                        class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                    <input type="email" name="email" id="email" required
+                                        class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-medium text-gray-700">Nomor
+                                        WhatsApp</label>
+                                    <input type="tel" name="phone" id="phone"
+                                        class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-sm font-medium text-gray-700">Pesan</label>
+                                    <textarea id="message" name="message" rows="4" required
+                                        class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                                </div>
+                                <div>
+                                    <button type="submit"
+                                        class="w-full bg-indigo-600 text-white px-8 py-3 rounded-full font-semibold text-lg hover:bg-indigo-700 transition duration-300 shadow-lg hover:shadow-indigo-500/50">
+                                        Kirim Pesan
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Info Kontak -->
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-semibold text-gray-900">Atau hubungi kami langsung:</h3>
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 bg-indigo-100 text-indigo-600 p-3 rounded-full">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.308 1.154a11.06 11.06 0 005.416 5.416l1.154-2.308a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-medium text-gray-900">WhatsApp</h4>
+                                <p class="text-gray-600 text-lg">+62 812-3456-7890</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 bg-indigo-100 text-indigo-600 p-3 rounded-full">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-medium text-gray-900">Email</h4>
+                                <p class="text-gray-600 text-lg">halo@snapmoment.id</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 bg-indigo-100 text-indigo-600 p-3 rounded-full">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-medium text-gray-900">Alamat Studio</h4>
+                                <p class="text-gray-600 text-lg">Jl. Kenangan Indah No. 123, Jakarta Selatan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 SnapMoment. Semua Hak Dilindungi.</p>
+            <p class="mt-2 text-sm">Dibuat dengan ❤️ untuk momen spesialmu.</p>
+        </div>
+    </footer>
+
+
+    <script src="main.js"></script>
+
 </body>
 
 </html>
